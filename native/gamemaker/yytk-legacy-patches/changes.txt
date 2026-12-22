@@ -1,0 +1,76 @@
+﻿Base: YYToolkit 'legacy' branch commit a5f2ad34781e361887b758f05ca5174bca1620a6 (the official v2.2.1 DLL was built from this branch;
+the v2.2.1 tag itself has a bug where plugin callbacks never run). '<=' = original line, '=>' = CheeseDigg line.
+
+=== MainEntry.cpp
+=> // CheeseDigg: no exception filter, so real game crashes behave like normal crashes.
+=> // CheeseDigg: stay loaded for the whole game session (no global End-key unload, no F10 console).
+=> for (;;)
+=> Sleep(1000);
+<= SetUnhandledExceptionFilter(WhenIMakeAFuckyWucky);
+<= while (!GetAsyncKeyState(VK_END))
+<= if (GetAsyncKeyState(VK_F10) & 1)
+<= Console::DoCommand();
+<= Sleep(5);
+<= 
+<= {
+<= }
+
+=== Core\Features\UnitTests\UnitTests.cpp
+=> if (false) // CheeseDigg: never ask (and never exit the game); failures are only logged
+<= if (!bPassedTests)
+
+=== Core\Hooks\Hooks.cpp
+=> // CheeseDigg: put a fullscreen game back into fullscreen after hooking
+=> if (IsFullscreen.operator bool())
+=> {
+=> YYRValue Ignored;
+=> API::CallBuiltin(Ignored, "window_set_fullscreen", nullptr, nullptr, { 1.0 });
+=> }
+=> else
+=> {
+=> ShowWindow(API::gAPIVars.Globals.g_hwWindowHandle, SW_SHOWNORMAL);
+=> SetForegroundWindow(API::gAPIVars.Globals.g_hwWindowHandle);
+=> }
+<= ShowWindow(API::gAPIVars.Globals.g_hwWindowHandle, SW_SHOWNORMAL);
+<= SetForegroundWindow(API::gAPIVars.Globals.g_hwWindowHandle);
+
+=== Core\Hooks\EndScene\EndScene.cpp
+=> #include "../WindowProc/WindowProc.hpp"
+=> Hooks::WindowProc::RunPendingClose(); // CheeseDigg
+
+=== Core\Hooks\Present\Present.cpp
+=> #include "../WindowProc/WindowProc.hpp"
+=> Hooks::WindowProc::RunPendingClose(); // CheeseDigg
+
+=== Core\Hooks\WindowProc\WindowProc.cpp
+=> // CheeseDigg: instead of exit(0) (which skipped the game's own close/save handling), the close button calls
+=> // game_end() on the game thread at the next frame, which runs the game's Game End events. If the game has not
+=> // closed 20 seconds later (frozen, no frames), it is closed the old way.
+=> {
+=> if (InterlockedExchange(&g_CloseRequested, 1) == 0)
+=> CloseHandle(CreateThread(nullptr, 0, [](LPVOID) -> DWORD { Sleep(20000); ExitProcess(0); return 0; }, nullptr, 0, nullptr));
+=> return 0;
+=> }
+=> // Called from the frame hooks (game thread)
+=> void RunPendingClose()
+=> if (InterlockedCompareExchange(&g_CloseRequested, 2, 1) == 1)
+=> {
+=> YYRValue Ignored;
+=> API::CallBuiltin(Ignored, "game_end", nullptr, nullptr, {});
+=> }
+=> 
+=> {
+=> }
+<= exit(0);
+
+=== Core\Hooks\WindowProc\WindowProc.hpp
+=> 
+=> // CheeseDigg: the close button asks the game to end itself (game_end) on its own thread at the next frame.
+=> inline volatile LONG g_CloseRequested = 0;
+=> void RunPendingClose();
+
+=== Core\Hooks\YYError\YYError.cpp
+=> // CheeseDigg: the game's own error handler, exactly as without the trainer
+=> pfnOriginal("%s", Message);
+<= MessageBoxA(0, Message, "Code Error!", MB_OK | MB_ICONERROR | MB_TOPMOST | MB_SETFOREGROUND);
+

@@ -1,0 +1,5 @@
+trainer-runtime/
+work/
+node_modules/
+*.log
+.gortex/

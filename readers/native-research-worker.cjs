@@ -1,0 +1,1 @@
+const {parentPort,workerData}=require('node:worker_threads');try{parentPort.postMessage({ok:true,data:require('./native-research.cjs').research(workerData.folder,workerData.options)})}catch(e){parentPort.postMessage({ok:false,error:e.message})}
