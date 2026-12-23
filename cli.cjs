@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const path = require('node:path');
-const HELP = `cheesedigg-engine
+const HELP = `one-click-trainer
 
   games                       list the games installed on this PC
   supports <game folder>      can this game be built?

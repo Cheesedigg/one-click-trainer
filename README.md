@@ -1,12 +1,14 @@
 <p align="center">
-  <img src=".github/banner.png" alt="cheesedigg-engine: tricks for single-player PC games, by game engine, not by game" width="100%">
+  <img src=".github/banner.png" alt="one-click-trainer: one-click cheats for single-player PC games" width="100%">
 </p>
 
-# cheesedigg-engine
+# one-click-trainer
+
+**One-click cheats for single-player PC games.**
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-orange.svg)](LICENSE) ![Windows](https://img.shields.io/badge/platform-Windows-blue.svg) ![Node.js 22+](https://img.shields.io/badge/node-%3E%3D22-brightgreen.svg)
 
-Point it at a single-player PC game and it works out the engine, finds values like health, money and speed, and turns them into tricks you can switch on and off. It works per **game engine**, not per game. The one exception is a short list of Bethesda games.
+Point it at a single-player PC game and it works out the engine, finds values like health, money and speed, and turns them into cheats ("tricks" in this project) you can switch on and off, like a game trainer. It works per **game engine**, not per game. The one exception is a short list of Bethesda games.
 
 This is the technology behind CheeseDigg, a Windows game trainer app. The app is discontinued. The engine is free to use, change and build on.
 
@@ -35,8 +37,8 @@ Not every game on an engine will work.
 You need Windows 10 or 11, Node.js 22 or newer, and Visual Studio (or its Build Tools) with the C++ tools. Java games also need a JDK, and .NET games the .NET SDK with the .NET 6 runtime. No compiled programs are included, apart from two tiny test files, so you build them from the source once:
 
 ```sh
-git clone https://github.com/Cheesedigg/cheesedigg-engine.git
-cd cheesedigg-engine
+git clone https://github.com/Cheesedigg/one-click-trainer.git
+cd one-click-trainer
 npm run build
 npm test
 ```

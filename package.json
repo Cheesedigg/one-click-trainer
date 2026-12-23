@@ -1,14 +1,14 @@
 {
-  "name": "cheesedigg-engine",
+  "name": "one-click-trainer",
   "version": "1.0.0",
-  "description": "Finds and runs tricks (god mode, speed, money) in single-player PC games by game engine: Unity, Unreal, Godot, GameMaker, Lua, .NET, Java and more.",
+  "description": "One-click trainer maker for single-player PC games. Finds cheats like god mode, speed and money by game engine: Unity, Unreal, Godot, GameMaker, Lua, .NET, Java and more.",
   "main": "index.cjs",
-  "bin": { "cheesedigg-engine": "cli.cjs" },
+  "bin": { "one-click-trainer": "cli.cjs" },
   "scripts": { "build": "node scripts/build-all.cjs", "test": "node test/run.cjs" },
   "keywords": ["game-trainer", "single-player", "unity", "unreal-engine", "il2cpp", "godot", "gamemaker", "renpy", "rpg-maker", "modding", "windows"],
   "license": "MIT",
   "author": "CheeseDigg",
-  "repository": { "type": "git", "url": "git+https://github.com/Cheesedigg/cheesedigg-engine.git" },
+  "repository": { "type": "git", "url": "git+https://github.com/Cheesedigg/one-click-trainer.git" },
   "os": ["win32"],
   "engines": { "node": ">=22" }
 }
